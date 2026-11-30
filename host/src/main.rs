@@ -4,6 +4,8 @@
 //! Chrome, Edge and Brave (per user, no admin), unpacks the bundled extension and
 //! walks the user through "Load unpacked", copying each thing to paste.
 //! `--uninstall`: removes that again.
+//! `--update-files`: install without the dialog; the previous version runs this after an
+//! auto-update (see update.rs).
 //! Started by the browser extension: reads player state from stdin and shows it on
 //! Discord as "Listening to SoundCloud". Exits when the browser closes the port;
 //! Discord then clears the status because the pipe closes.
@@ -12,6 +14,7 @@
 #![windows_subsystem = "windows"]
 
 mod ui;
+mod update;
 
 use serde_json::{json, Value};
 use std::env;
@@ -303,6 +306,7 @@ fn run_host() {
             }
         }
     });
+    update::check_in_background();
     let mut presence = Presence::new();
     loop {
         match rx.recv_timeout(Duration::from_secs(1)) {
@@ -437,6 +441,10 @@ fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.iter().any(|a| a.starts_with("chrome-extension://")) {
         return run_host();
+    }
+    if args.iter().any(|a| a == "--update-files") {
+        // Run by the previous version right after an auto-update: no dialog.
+        std::process::exit(if install().is_ok() { 0 } else { 1 });
     }
     if args.iter().any(|a| a == "--uninstall") {
         return match uninstall() {

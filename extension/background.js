@@ -26,6 +26,7 @@ function getPort() {
   status.host = 'connected';
   status.hostError = null;
   port.onMessage.addListener((msg) => {
+    if (msg.updated) return chrome.runtime.reload(); // helper installed a new version: load its files
     status.discord = msg.discord;
     status.discordError = msg.error || null;
   });
@@ -38,6 +39,14 @@ function getPort() {
   });
   return port;
 }
+
+// After an install or update, open SoundCloud tabs still run the old content script, which
+// stops itself. Start the new one there so presence keeps going without a tab reload.
+chrome.runtime.onInstalled.addListener(async () => {
+  for (const tab of await chrome.tabs.query({ url: 'https://soundcloud.com/*' })) {
+    chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] }).catch(() => {});
+  }
+});
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!sender.tab) {

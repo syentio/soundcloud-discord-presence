@@ -8,7 +8,7 @@
 
 <a href="https://github.com/syentio/soundcloud-discord-presence/releases/latest/download/SoundCloudRPC.exe"><img src="https://img.shields.io/badge/Download_for_Windows-SoundCloudRPC.exe-ff5500?style=for-the-badge" alt="Download SoundCloudRPC.exe for Windows"></a>
 
-[![Download v1.5.0](https://img.shields.io/badge/download-v1.5.0-ff5500)](https://github.com/syentio/soundcloud-discord-presence/releases/latest)
+[![Download v1.6.0](https://img.shields.io/badge/download-v1.6.0-ff5500)](https://github.com/syentio/soundcloud-discord-presence/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/syentio/soundcloud-discord-presence/total?color=ff5500&label=downloads)](https://github.com/syentio/soundcloud-discord-presence/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff5500)](LICENSE)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
@@ -61,8 +61,8 @@ Don't see the buttons on your own profile? That's normal: Discord only shows the
 
 ## Update
 
-Download and open the new `SoundCloudRPC.exe`, then click the **reload icon** on the extension
-in `chrome://extensions`.
+Nothing to do: it updates itself. Once a day, while you play music, it checks this page for a
+new release and installs it in the background, extension included.
 
 ## Uninstall
 
@@ -75,8 +75,9 @@ in `chrome://extensions`.
 
 ## Privacy
 
-Everything stays on your PC. The extension only reads the SoundCloud player and passes the
-track to the Discord app on your computer. No accounts, no servers, no tracking.
+Your music stays on your PC. The extension only reads the SoundCloud player and passes the
+track to the Discord app on your computer. The only thing that goes online is the daily update
+check, which asks GitHub for this project's latest release. No accounts, no tracking.
 
 ---
 
