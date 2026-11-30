@@ -159,7 +159,9 @@ fn build(t: &Track, now: f64) -> Option<(Key, Value)> {
             "large_text": fit(&t.title),
         },
         "timestamps": { "start": start as i64 },
-        "buttons": [{ "label": "Listen on SoundCloud", "url": t.url }],
+        // With the extension, this link plays the track at the second we're at (join.js).
+        // Without it, the hash is ignored and it just opens the track.
+        "buttons": [{ "label": "Listen along", "url": format!("{}#listen-along={}", t.url, start as i64) }],
         // Newer field: the title is clickable. No status_display_type, so the member list
         // says "Listening to SoundCloud" like Spotify's does.
         "details_url": t.url,
@@ -376,6 +378,7 @@ const EXTENSION_FILES: &[(&str, &[u8])] = &[
     ("manifest.json", include_bytes!("../../extension/manifest.json")),
     ("background.js", include_bytes!("../../extension/background.js")),
     ("content.js", include_bytes!("../../extension/content.js")),
+    ("join.js", include_bytes!("../../extension/join.js")),
     ("popup.html", include_bytes!("../../extension/popup.html")),
     ("popup.css", include_bytes!("../../extension/popup.css")),
     ("popup.js", include_bytes!("../../extension/popup.js")),
@@ -490,6 +493,9 @@ mod tests {
         assert_eq!(a["timestamps"], json!({ "start": 990, "end": 1090 }));
         assert_eq!(a["details"], "A\u{200b}"); // padded to Discord's 2-char minimum
         assert_eq!(a["assets"]["large_image"], LOGO_ASSET); // no cover: logo instead
+        // Listen along: link carries the start second, same as the progress bar's
+        assert_eq!(a["buttons"][0], json!({ "label": "Listen along", "url": "https://soundcloud.com/a/b#listen-along=990" }));
+        assert_eq!(a["details_url"], "https://soundcloud.com/a/b"); // title link stays plain
         let mut t = track();
         t["artwork"] = json!("https://i1.sndcdn.com/x-t500x500.jpg");
         let (_, a) = build(&validate(&t).unwrap(), 1000.0).unwrap();
