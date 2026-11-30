@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SoundCloud Discord Presence",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Shows the SoundCloud track you are playing on your Discord profile, like Spotify.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApipPKLGcTxBMVojnTpzK75Ko7bV3xq/9j4jZYbt5+XQKAnA/bKmWJS5Qt1nLYi9m+nty8UTHuKEBziJAmnhhH//cW3vUQuIdN3eI6Ul5c8NSg9xeOgYG4/IIKy6D0W3UKO+5xRqYR9Ok5e2DvMBrbQxgLzxlD00a2avA/2iq6HYO0aLDyW6Dm4XmKNnXp9r9e+UkZqJiEXb313UMwGcMLDeKxAnbjXtj3hApOc6Q7+slX/SzEl4NQ8P7n2JqPvvxIKMh13ZYwIb0Q6EcScphN+D+TkrnotqneKgEfAajdN71lb34gmSfdGFf059LdlZ05pyHWydW3NIYYjNEptcbNwIDAQAB",
   "permissions": ["nativeMessaging"],

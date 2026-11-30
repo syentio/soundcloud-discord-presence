@@ -8,7 +8,7 @@
 
 <a href="https://github.com/syentio/soundcloud-discord-presence/releases/latest/download/SoundCloudRPC.exe"><img src="https://img.shields.io/badge/Download_for_Windows-SoundCloudRPC.exe-ff5500?style=for-the-badge" alt="Download SoundCloudRPC.exe for Windows"></a>
 
-[![Download v1.4.0](https://img.shields.io/badge/download-v1.4.0-ff5500)](https://github.com/syentio/soundcloud-discord-presence/releases/latest)
+[![Download v1.5.0](https://img.shields.io/badge/download-v1.5.0-ff5500)](https://github.com/syentio/soundcloud-discord-presence/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/syentio/soundcloud-discord-presence/total?color=ff5500&label=downloads)](https://github.com/syentio/soundcloud-discord-presence/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff5500)](LICENSE)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
@@ -22,8 +22,9 @@
 ## What you get
 
 - **Listening to SoundCloud** on your profile, with cover art, title, artist and a live progress bar
-- **Listen on SoundCloud** and **View artist** buttons, and a clickable title and artist name, so
-  friends can open the track
+- A **Listen along** button: friends who also have this installed jump straight to the second
+  you're at. Without it, the button just opens the track.
+- A **View artist** button, and a clickable title and artist name
 - Disappears when you pause or close SoundCloud
 - Nothing to keep open: it runs by itself while you play music
 

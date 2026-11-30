@@ -26,11 +26,15 @@
   };
   const isPlaying = () => !!document.querySelector('.playControls__play.playing');
 
-  // The track page lives in a same-origin iframe; its first labelled button is the
-  // big play button. Labels are localised, so don't match on the text.
+  // The track page lives in a same-origin iframe; its big play button is the first
+  // labelled button that isn't an icon button and shows no text. Labels are localised,
+  // so don't match on them. Never fall back to "the first button": the next ones are
+  // Like, Repost and Follow, which would change the listener's account.
   function pressPlay() {
     const doc = document.getElementById('__WEBI_IFRAME_PRELOADED__')?.contentDocument;
-    const btn = doc?.querySelector('button[aria-label]');
+    const btn = [...(doc?.querySelectorAll('button[aria-label]') ?? [])].find(
+      (b) => !b.classList.contains('MuiIconButton-root') && !b.innerText.trim(),
+    );
     if (!btn) return;
     const win = doc.defaultView;
     for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup']) {
